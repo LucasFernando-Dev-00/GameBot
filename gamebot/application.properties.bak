@@ -1,0 +1,31 @@
+spring.application.name=gamebot
+
+# Conexao com PostgreSQL
+spring.datasource.url=jdbc:postgresql://localhost:5433/gamebot
+spring.datasource.username=${POSTGRES_USER}
+spring.datasource.password=${POSTGRES_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Configuracoes JPA
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Flyway
+spring.flyway.enabled=true
+
+telegram.bot.token=${TELEGRAM_BOT_TOKEN}
+
+# Pagamentos
+gamebot.pagamento.habilitado=false
+gamebot.pagamento.valor-centavos=100
+
+# Dados do Pix: preenchidos por variáveis de ambiente
+gamebot.pix.chave=${PIX_CHAVE:}
+gamebot.pix.titular=${PIX_TITULAR:}
+gamebot.pix.instituicao=${PIX_INSTITUICAO:}
+
+gamebot.admin.telegram-id=${GAMEBOT_ADMIN_TELEGRAM_ID}
+
+server.port=${PORT:8080}
