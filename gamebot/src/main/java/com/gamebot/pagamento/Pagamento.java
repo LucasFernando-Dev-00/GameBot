@@ -37,6 +37,9 @@ public class Pagamento {
     @Column(nullable = false, length = 20)
     private StatusPagamento status;
 
+    @Column(name = "titular_pix", length = 150)
+    private String titularPix;
+
     @Column(name = "motivo_rejeicao", length = 300)
     private String motivoRejeicao;
 
@@ -46,15 +49,34 @@ public class Pagamento {
     @Column(name = "atualizado_em", nullable = false)
     private Instant atualizadoEm;
 
+    @Column(name = "expira_em")
+    private Instant expiraEm;
+
+    @Column(name = "confirmado_em")
+    private Instant confirmadoEm;
+
+    @Column(name = "decidido_em")
+    private Instant decididoEm;
+
+    @Column(name = "administrador_telegram_id")
+    private Long administradorTelegramId;
+
     @Column(name = "aprovado_em")
     private Instant aprovadoEm;
 
     protected Pagamento() {
     }
 
-    public Pagamento(Jogador jogador, Long valorCentavos) {
+    public Pagamento(
+            Jogador jogador,
+            Long valorCentavos,
+            String titularPix,
+            Instant expiraEm
+    ) {
         this.jogador = jogador;
         this.valorCentavos = valorCentavos;
+        this.titularPix = titularPix;
+        this.expiraEm = expiraEm;
         this.referencia = UUID.randomUUID();
         this.status = StatusPagamento.PENDENTE;
     }
@@ -70,27 +92,58 @@ public class Pagamento {
         this.atualizadoEm = Instant.now();
     }
 
-    public void aprovar() {
+    public void confirmarPagamento(Instant agora) {
+
         if (status != StatusPagamento.PENDENTE) {
             throw new IllegalStateException(
-                    "Somente pagamentos pendentes podem ser aprovados."
+                    "Este pagamento não está mais pendente."
+            );
+        }
+
+        this.status = StatusPagamento.AGUARDANDO_APROVACAO;
+        this.confirmadoEm = agora;
+    }
+
+    public void aprovar(Long administradorTelegramId, Instant agora) {
+
+        if (status != StatusPagamento.AGUARDANDO_APROVACAO) {
+            throw new IllegalStateException(
+                    "Somente pagamentos aguardando aprovação podem ser aprovados."
             );
         }
 
         this.status = StatusPagamento.APROVADO;
-        this.aprovadoEm = Instant.now();
+        this.aprovadoEm = agora;
+        this.decididoEm = agora;
+        this.administradorTelegramId = administradorTelegramId;
         this.motivoRejeicao = null;
     }
 
-    public void rejeitar(String motivo) {
-        if (status != StatusPagamento.PENDENTE) {
+    public void rejeitar(
+            String motivo,
+            Long administradorTelegramId,
+            Instant agora
+    ) {
+
+        if (status != StatusPagamento.AGUARDANDO_APROVACAO) {
             throw new IllegalStateException(
-                    "Somente pagamentos pendentes podem ser rejeitados."
+                    "Somente pagamentos aguardando aprovação podem ser rejeitados."
             );
         }
 
         this.status = StatusPagamento.REJEITADO;
         this.motivoRejeicao = motivo;
+        this.decididoEm = agora;
+        this.administradorTelegramId = administradorTelegramId;
+    }
+
+    public void expirar() {
+
+        if (status == StatusPagamento.PENDENTE ||
+                status == StatusPagamento.AGUARDANDO_APROVACAO) {
+
+            this.status = StatusPagamento.EXPIRADO;
+        }
     }
 
     public Long getId() {
@@ -113,6 +166,10 @@ public class Pagamento {
         return status;
     }
 
+    public String getTitularPix() {
+        return titularPix;
+    }
+
     public String getMotivoRejeicao() {
         return motivoRejeicao;
     }
@@ -125,8 +182,25 @@ public class Pagamento {
         return atualizadoEm;
     }
 
+    public Instant getExpiraEm() {
+        return expiraEm;
+    }
+
+    public Instant getConfirmadoEm() {
+        return confirmadoEm;
+    }
+
+    public Instant getDecididoEm() {
+        return decididoEm;
+    }
+
+    public Long getAdministradorTelegramId() {
+        return administradorTelegramId;
+    }
+
     public Instant getAprovadoEm() {
         return aprovadoEm;
     }
 }
+
 

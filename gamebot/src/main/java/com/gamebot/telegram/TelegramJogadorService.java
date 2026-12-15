@@ -70,5 +70,17 @@ public class TelegramJogadorService {
 
         return telegramRepository.save(novoVinculo);
     }
+
+    public boolean pertenceAoJogador(
+            Long jogadorId,
+            Long telegramUserId
+    ) {
+        return telegramRepository
+                .existsByJogadorIdAndTelegramUserIdAndAtivoTrue(
+                        jogadorId,
+                        telegramUserId
+                );
+    }
+
 }
 

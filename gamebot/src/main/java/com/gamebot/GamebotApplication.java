@@ -1,4 +1,3 @@
-
 package com.gamebot;
 
 import org.springframework.boot.SpringApplication;

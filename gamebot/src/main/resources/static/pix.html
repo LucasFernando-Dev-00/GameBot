@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#11100D">
+    <meta name="description" content="Prêmio Dourado - Pagamento da participação via Pix.">
+
+    <title>Prêmio Dourado | Pagamento Pix</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #302719 0%, #17140F 45%, #0D0C0A 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 16px;
+            color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .cabecalho {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .simbolo {
+            font-size: 38px;
+            color: #E7BE62;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #F1D28B;
+        }
+
+        .slogan {
+            color: #B5A47E;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 9px;
+        }
+
+        .valor {
+            background: linear-gradient(135deg, #302819, #211B11);
+            border: 1px solid #80652F;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px #00000040;
+        }
+
+        .valor p {
+            color: #C9B98F;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .valor h1 {
+            color: #F2D28A;
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .pagamento {
+            background: #F8F6F0;
+            color: #26231D;
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 15px 40px #00000050;
+        }
+
+        .pagamento h2 {
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .descricao {
+            color: #777164;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .campo-label {
+            display: block;
+            margin-top: 22px;
+            margin-bottom: 9px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #8A7447;
+        }
+
+        textarea {
+            width: 100%;
+            height: 105px;
+            padding: 14px;
+            border: 1px solid #D9D2C3;
+            border-radius: 11px;
+            resize: none;
+            font-size: 13px;
+            color: #333;
+            background: #fff;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        textarea:focus {
+            border-color: #B18A3B;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 14px;
+            background: linear-gradient(135deg, #C49A45, #96702C);
+            color: #fff;
+            border: none;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .mensagem {
+            margin-top: 13px;
+            font-size: 13px;
+            text-align: center;
+            color: #477A4A;
+            min-height: 16px;
+        }
+
+        .aviso {
+            text-align: center;
+            color: #AFA58F;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 23px;
+        }
+
+        .rodape {
+            text-align: center;
+            color: #746B59;
+            font-size: 11px;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="cabecalho">
+        <div class="simbolo">♛</div>
+
+        <div class="logo">PRÊMIO DOURADO</div>
+
+        <p class="slogan">SUA CHANCE. SEU MOMENTO.</p>
+    </header>
+
+    <section class="valor">
+        <p>VALOR DA PARTICIPAÇÃO</p>
+        <h1>R$ 1,00</h1>
+    </section>
+
+    <main class="pagamento">
+
+        <h2>Pagamento via Pix</h2>
+
+        <p class="descricao">
+            Copie o código Pix abaixo e utilize o aplicativo
+            do seu banco para realizar o pagamento.
+        </p>
+
+        <label class="campo-label" for="codigoPix">
+            CÓDIGO PIX COPIA E COLA
+        </label>
+
+        <textarea
+                id="codigoPix"
+                placeholder="O código Pix será disponibilizado aqui."
+        ></textarea>
+
+        <button type="button" onclick="copiarPix()">
+            COPIAR CÓDIGO PIX
+        </button>
+
+        <p class="mensagem" id="mensagem" aria-live="polite"></p>
+
+    </main>
+
+    <p class="aviso">
+        Após realizar o pagamento, retorne ao Telegram
+        e confirme que efetuou o Pix para solicitar
+        a conferência da sua participação.
+    </p>
+
+    <footer class="rodape">
+        © 2026 Prêmio Dourado. Todos os direitos reservados.
+    </footer>
+
+</div>
+
+<script>
+    async function copiarPix() {
+        const campo = document.getElementById("codigoPix");
+        const mensagem = document.getElementById("mensagem");
+
+        const codigo = campo.value.trim();
+
+        if (!codigo) {
+            mensagem.textContent =
+                "O código Pix ainda não foi configurado.";
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(codigo);
+
+            mensagem.textContent =
+                "Código Pix copiado com sucesso!";
+
+        } catch (erro) {
+            campo.focus();
+            campo.select();
+
+            const copiado = document.execCommand("copy");
+
+            mensagem.textContent = copiado
+                ? "Código Pix copiado com sucesso!"
+                : "Selecione e copie o código manualmente.";
+        }
+    }
+</script>
+
+</body>
+</html>
+
