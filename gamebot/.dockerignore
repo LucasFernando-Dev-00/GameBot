@@ -1,0 +1,12 @@
+.git
+.gitignore
+.idea
+*.iml
+target
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+docker-compose.yml
