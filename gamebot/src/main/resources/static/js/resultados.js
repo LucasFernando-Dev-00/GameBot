@@ -8,7 +8,6 @@ function formatarData(data) {
     });
 }
 
-// Formata valores monetários recebidos em centavos.
 function formatarMoeda(centavos) {
     return (centavos / 100).toLocaleString("pt-BR", {
         style: "currency",
@@ -33,6 +32,7 @@ function exibirResultadoAtual(resultado) {
 
     if (!resultado) {
         data.textContent = "Nenhum sorteio realizado";
+
         numeros.innerHTML = `
             <div class="numero">?</div>
             <div class="numero">?</div>
@@ -40,6 +40,7 @@ function exibirResultadoAtual(resultado) {
             <div class="numero">?</div>
             <div class="numero">?</div>
         `;
+
         status.textContent = "Aguardando o próximo sorteio.";
         return;
     }
@@ -80,12 +81,14 @@ function exibirHistorico(resultados) {
     `).join("");
 }
 
-// Atualiza o valor do pote.
+// Consulta o valor do pote no backend.
 async function carregarPote() {
     const valorPote = document.getElementById("valorPote");
 
     try {
-        const resposta = await fetch("/api/publico/pote");
+        const resposta = await fetch(
+            `${API_BASE_URL}/api/publico/pote`
+        );
 
         if (!resposta.ok) {
             throw new Error("Não foi possível consultar o pote.");
@@ -107,21 +110,26 @@ async function carregarPote() {
 
     } catch (erro) {
         console.error("Erro ao carregar o pote:", erro);
-
         valorPote.textContent = "Indisponível";
     }
 }
 
-// Atualiza os resultados.
+// Consulta os resultados no backend.
 async function carregarResultados() {
     try {
-        const resposta = await fetch("/api/publico/resultados");
+        const resposta = await fetch(
+            `${API_BASE_URL}/api/publico/resultados`
+        );
 
         if (!resposta.ok) {
             throw new Error("Não foi possível carregar os resultados.");
         }
 
         const resultados = await resposta.json();
+
+        if (!Array.isArray(resultados)) {
+            throw new Error("Formato de resultados inválido.");
+        }
 
         exibirResultadoAtual(resultados[0] ?? null);
         exibirHistorico(resultados);
@@ -140,7 +148,7 @@ async function carregarResultados() {
     }
 }
 
-// Carrega as duas informações ao abrir a página.
+// Atualiza as informações da página.
 async function atualizarPagina() {
     await Promise.all([
         carregarResultados(),
@@ -148,7 +156,9 @@ async function atualizarPagina() {
     ]);
 }
 
+// Primeira consulta ao abrir a página.
 atualizarPagina();
 
-// Atualiza automaticamente a cada 30 segundos.
+// Atualização automática a cada 30 segundos.
 setInterval(atualizarPagina, 30000);
+
