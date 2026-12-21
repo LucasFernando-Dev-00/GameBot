@@ -1,24 +1,36 @@
-function copiarPix() {
+// COLOQUE SUA CHAVE PIX ENTRE AS ASPAS.
+const CHAVE_PIX = "37c16456-c73e-4e0e-a536-cadeff3c1a65";
+
+// Preenche o campo automaticamente.
+document.addEventListener("DOMContentLoaded", () => {
+    const campoPix = document.getElementById("codigoPix");
+
+    campoPix.value = CHAVE_PIX;
+});
+
+a
+async function copiarPix() {
     const campoPix = document.getElementById("codigoPix");
     const mensagem = document.getElementById("mensagem");
 
-    if (!campoPix || !campoPix.value.trim()) {
-        mensagem.textContent = "Código Pix não disponível.";
+    const codigo = campoPix.value.trim();
+
+    if (!codigo) {
+        mensagem.textContent = "Chave Pix não disponível.";
         return;
     }
 
-    navigator.clipboard.writeText(campoPix.value)
-        .then(() => {
-            mensagem.textContent = "Código Pix copiado com sucesso!";
-        })
-        .catch(() => {
-            campoPix.select();
-            campoPix.setSelectionRange(0, 99999);
+    try {
+        await navigator.clipboard.writeText(codigo);
+        mensagem.textContent = "Chave Pix copiada com sucesso!";
+    } catch (erro) {
+        campoPix.focus();
+        campoPix.select();
 
-            const copiado = document.execCommand("copy");
+        const sucesso = document.execCommand("copy");
 
-            mensagem.textContent = copiado
-                ? "Código Pix copiado com sucesso!"
-                : "Não foi possível copiar o código Pix.";
-        });
+        mensagem.textContent = sucesso
+            ? "Chave Pix copiada com sucesso!"
+            : "Selecione a chave e copie manualmente.";
+    }
 }

@@ -1,13 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Prêmio Dourado | Pagamento Pix</title>
+    <title>Prêmio Dourado | Pix</title>
+
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -16,16 +17,15 @@
 
         body {
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
             font-family: Arial, sans-serif;
             background: #101010;
-            color: #ffffff;
+            color: #fff;
         }
-
-        /* CONTAINER PRINCIPAL */
 
         .container {
             width: 100%;
@@ -38,8 +38,6 @@
             box-shadow: 0 0 25px rgba(181, 139, 39, 0.15);
         }
 
-        /* TÍTULO */
-
         h1 {
             margin-bottom: 10px;
             color: #d4af37;
@@ -48,12 +46,10 @@
 
         .subtitulo {
             margin-bottom: 30px;
-            color: #bbbbbb;
+            color: #bbb;
             font-size: 14px;
             line-height: 1.5;
         }
-
-        /* VALOR */
 
         .valor {
             margin-bottom: 25px;
@@ -62,11 +58,9 @@
             font-weight: bold;
         }
 
-        /* CÓDIGO PIX */
-
         .descricao {
             margin-bottom: 12px;
-            color: #dddddd;
+            color: #ddd;
             font-size: 14px;
         }
 
@@ -76,26 +70,29 @@
             min-height: 110px;
             padding: 12px;
             resize: none;
-            border: 1px solid #555555;
+            border: 1px solid #555;
             border-radius: 8px;
             outline: none;
-            background: #111111;
-            color: #ffffff;
+            background: #111;
+            color: #fff;
             font-size: 13px;
             line-height: 1.5;
             overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
-        /* BOTÃO */
+        textarea:focus {
+            border-color: #d4af37;
+        }
 
         button {
             width: 100%;
             margin-top: 15px;
-            padding: 14px;
+            padding: 15px;
             border: none;
             border-radius: 8px;
             background: linear-gradient(145deg, #f0d477, #b88919);
-            color: #111111;
+            color: #111;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
@@ -105,14 +102,11 @@
         button:hover {
             background: #edc94f;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(212, 167, 44, 0.2);
         }
 
         button:active {
             transform: scale(0.98);
         }
-
-        /* MENSAGEM */
 
         #mensagem {
             min-height: 20px;
@@ -120,28 +114,28 @@
             color: #d4af37;
             font-size: 14px;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
-
-        /* AVISO */
 
         .aviso {
             margin-top: 25px;
-            color: #999999;
+            color: #999;
             font-size: 12px;
             line-height: 1.6;
         }
 
-        /* TABLETS */
-
+        /* Tablets */
         @media (max-width: 768px) {
+            body {
+                padding: 25px;
+            }
+
             .container {
-                max-width: 430px;
-                padding: 30px 22px;
+                max-width: 480px;
             }
         }
 
-        /* CELULARES */
-
+        /* Celulares */
         @media (max-width: 600px) {
             body {
                 padding: 15px;
@@ -150,7 +144,8 @@
 
             .container {
                 width: 100%;
-                padding: 28px 18px;
+                max-width: 100%;
+                padding: 28px 20px;
                 border-radius: 12px;
             }
 
@@ -160,16 +155,21 @@
 
             .subtitulo {
                 margin-bottom: 25px;
-                font-size: 13px;
+                font-size: 14px;
             }
 
             .valor {
+                margin-bottom: 22px;
                 font-size: 32px;
             }
 
+            .descricao {
+                font-size: 14px;
+            }
+
             textarea {
-                min-height: 100px;
-                font-size: 12px;
+                min-height: 105px;
+                font-size: 13px;
             }
 
             button {
@@ -178,13 +178,12 @@
             }
 
             .aviso {
-                font-size: 11px;
+                font-size: 12px;
             }
         }
 
-        /* CELULARES PEQUENOS */
-
-        @media (max-width: 360px) {
+        /* Celulares pequenos */
+        @media (max-width: 380px) {
             body {
                 padding: 10px;
             }
@@ -194,18 +193,43 @@
             }
 
             h1 {
-                font-size: 22px;
+                font-size: 23px;
             }
 
             .valor {
                 font-size: 29px;
             }
 
+            textarea {
+                min-height: 95px;
+                font-size: 12px;
+            }
+
             button {
+                padding: 14px 10px;
                 font-size: 14px;
+            }
+
+            .aviso {
+                font-size: 11px;
+            }
+        }
+
+        /* Telas muito baixas */
+        @media (max-height: 550px) {
+            body {
+                align-items: flex-start;
+            }
+        }
+
+        /* Dispositivos sem mouse */
+        @media (hover: none) {
+            button:hover {
+                transform: none;
             }
         }
     </style>
+
 </head>
 
 <body>
@@ -223,27 +247,26 @@
     </div>
 
     <p class="descricao">
-        Código Pix copia e cola:
+        Chave Pix:
     </p>
 
     <textarea
             id="codigoPix"
             readonly
-            placeholder="O código Pix será disponibilizado aqui quando o pagamento estiver habilitado."
+            placeholder="Chave Pix"
+            aria-label="Chave Pix"
     ></textarea>
 
-    <button type="button" onclick="copiarPix()">
-        Copiar código Pix
+    <button type="button" id="botaoCopiar" onclick="copiarPix()">
+        Copiar chave Pix
     </button>
 
     <p id="mensagem" aria-live="polite"></p>
-
 
     <p class="aviso">
         Prêmio Dourado — Transparência e compromisso em todas as etapas.
         Em caso de dúvidas, entre em contato pelos nossos canais oficiais.
     </p>
-
 
 </main>
 
@@ -251,5 +274,6 @@
 
 </body>
 </html>
+
 
 
