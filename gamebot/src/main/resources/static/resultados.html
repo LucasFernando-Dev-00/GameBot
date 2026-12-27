@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,6 +9,129 @@
     <link rel="stylesheet" href="css/resultados.css">
     <script src="js/resultados.js" defer></script>
 </head>
+
+
+<!-- CARD DE REGRAS -->
+<div id="modalRegras" class="modal-regras" aria-hidden="true">
+
+    <div class="card-regras" role="dialog"
+         aria-modal="true" aria-labelledby="tituloRegras">
+
+        <button class="fechar-regras"
+                type="button"
+                onclick="fecharRegras()"
+                aria-label="Fechar">
+            &times;
+        </button>
+
+        <h2 id="tituloRegras">📋 Regras do Prêmio Dourado</h2>
+
+        <p class="introducao-regras">
+            Confira as regras e o funcionamento do jogo.
+        </p>
+
+        <div class="lista-regras">
+
+
+            <div class="regra regra-destaque">
+                <strong>🏆 Premiação acumulada em pote!</strong>
+                <p>
+                    O Prêmio Dourado funciona com um sistema de premiação em pote.
+                    Isso significa que o valor destinado à premiação pode aumentar
+                    conforme cresce a quantidade de participantes.
+                    Quanto mais pessoas participarem, maior poderá ser o pote!
+                </p>
+                <p>
+                    O valor atualizado do pote ficará disponível na página oficial,
+                    para que todos possam acompanhar.
+                </p>
+            </div>
+
+
+            <div class="regra">
+                <strong>1. Escolha dos números</strong>
+                <p>O participante recebe 15 números disponíveis e escolhe 5 números para sua tentativa.</p>
+            </div>
+
+            <div class="regra">
+                <strong>2. Resultado</strong>
+                <p>O sistema realiza um sorteio de 5 números distintos, sem repetição no resultado.</p>
+            </div>
+
+            <div class="regra">
+                <strong>3. Tentativas</strong>
+                <p>Cada aprovação administrativa libera exatamente uma tentativa.</p>
+            </div>
+
+            <div class="regra">
+                <strong>4. Confirmação administrativa</strong>
+                <p>As solicitações são verificadas manualmente. A aprovação libera a tentativa; a rejeição não libera participação.</p>
+            </div>
+
+            <div class="regra">
+                <strong>5. Identificação</strong>
+                <p>O sistema utiliza o nome informado pelo participante e uma referência gerada para identificar a solicitação.</p>
+            </div>
+
+            <div class="regra">
+                <strong>6. Horário limite</strong>
+                <p>O limite previsto para novos cadastros e solicitações é 16h30.</p>
+            </div>
+
+            <div class="regra">
+                <strong>7. Horário do sorteio</strong>
+                <p>O sorteio está previsto para as 17h30, no horário de Brasília.</p>
+            </div>
+
+            <div class="regra">
+                <strong>8. Encerramento</strong>
+                <p>Após as 16h30, o sistema bloqueia novos cadastros e solicitações do dia.</p>
+            </div>
+
+            <div class="regra">
+                <strong>9. Resultados</strong>
+                <p>Os resultados e o histórico das rodadas podem ser consultados na página oficial.</p>
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="botao-fechar-regras"
+                onclick="fecharRegras()">
+            Fechar regras
+        </button>
+
+    </div>
+</div>
+
+<script>
+    function abrirRegras() {
+        const modal = document.getElementById("modalRegras");
+        modal.classList.add("ativo");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function fecharRegras() {
+        const modal = document.getElementById("modalRegras");
+        modal.classList.remove("ativo");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalRegras").addEventListener("click", function(event) {
+        if (event.target === this) {
+            fecharRegras();
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            fecharRegras();
+        }
+    });
+</script>
+
 
 <body>
 
@@ -28,7 +149,20 @@
             Entrar na comunidade
         </a>
 
-        <div class="status">RESULTADOS</div>
+        <a
+                href="https://www.instagram.com/premio_douradoofc/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="botao-redes"
+        >
+            Redes sociais
+        </a>
+
+
+        <button type="button" class="botao-regras" onclick="abrirRegras()">
+            Regras do jogo
+        </button>
+
     </div>
 </header>
 

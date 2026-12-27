@@ -440,3 +440,277 @@ footer {
     }
 }
 
+
+/* ORGANIZAÇÃO DOS BOTÕES DO CABEÇALHO */
+
+.acoes-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.botao-redes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: 1px solid #b58b27;
+    border-radius: 25px;
+    background: #1c1c1c;
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.botao-redes:hover {
+    background: #d4af37;
+    color: #111;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+    header {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .acoes-header {
+        gap: 10px;
+    }
+
+    .botao-redes {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 18px 15px;
+    }
+
+    .acoes-header {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+        margin-left: 0;
+    }
+
+    .botao-comunidade,
+    .botao-redes {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .status {
+        font-size: 12px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+    .acoes-header {
+        gap: 6px;
+    }
+
+    .botao-comunidade,
+    .botao-redes {
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+
+    .status {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+}
+
+
+/* BOTÃO REGRAS */
+
+.botao-regras {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: 1px solid #b58b27;
+    border-radius: 25px;
+    background: transparent;
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.botao-regras:hover {
+    background: #d4af37;
+    color: #111;
+}
+
+/* FUNDO DO MODAL */
+
+.modal-regras {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.modal-regras.ativo {
+    display: flex;
+}
+
+/* CARD */
+
+.card-regras {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px 25px;
+    border: 1px solid #b58b27;
+    border-radius: 15px;
+    background: #1c1c1c;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(181, 139, 39, 0.15);
+}
+
+.card-regras h2 {
+    padding-right: 25px;
+    margin-bottom: 10px;
+    color: #d4af37;
+    font-size: 23px;
+}
+
+.introducao-regras {
+    margin-bottom: 22px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.fechar-regras {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #d4af37;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.regra {
+    padding: 14px 0;
+    border-bottom: 1px solid #383838;
+}
+
+.regra strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #e2bd50;
+    font-size: 15px;
+}
+
+.regra p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.aviso-regras {
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.botao-fechar-regras {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #f0d477, #b88919);
+    color: #111;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .botao-regras {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .modal-regras {
+        padding: 12px;
+    }
+
+    .card-regras {
+        max-height: 90vh;
+        padding: 25px 18px;
+    }
+
+    .card-regras h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .botao-regras {
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+
+    .card-regras {
+        padding: 23px 15px;
+    }
+
+    .card-regras h2 {
+        font-size: 18px;
+    }
+}
+
+
+.regra-destaque {
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid #b58b27;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.07);
+}
+
+.regra-destaque strong {
+    color: #f0d477;
+    font-size: 16px;
+}
+
+.regra-destaque p {
+    line-height: 1.7;
+}
+
+

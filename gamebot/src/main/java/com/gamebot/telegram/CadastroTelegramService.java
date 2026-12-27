@@ -305,7 +305,7 @@ public class CadastroTelegramService {
                             + "3. Realize a transferência.\n"
                             + "4. Volte aqui e clique em 'Já fiz o Pix'.\n\n"
                             + "Página de pagamento:\n"
-                            + "https://SEU-DOMINIO/pix.html\n\n"
+                            + "https://gamebot-produ1.vercel.app/pix.html\n\n"
                             + "Após confirmar, seu pagamento será enviado "
                             + "para conferência da administração.",
                     botoes

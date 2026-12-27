@@ -68,7 +68,7 @@ public class SecurityConfig {
                         // Consultas públicas do site.
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/publico/**"
+                                "/api/publico/**, /api/ping"
                         ).permitAll()
 
                         // Permite as requisições de preflight CORS.
