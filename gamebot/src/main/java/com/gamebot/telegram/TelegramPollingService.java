@@ -128,7 +128,14 @@ public class TelegramPollingService {
 
         try {
 
-            String[] partes = dados.split(":");
+            if (dados == null || dados.isBlank()) {
+                telegramApiClient.responderCallback(callbackId, "Ação inválida.", true);
+                return;
+            }
+
+            String[] partes = dados.trim().split(":");
+            log.info("Callback recebido: usuarioId={}, dados='{}', partes={}",
+                    usuarioId, dados, java.util.Arrays.toString(partes));
 
 // Primeiro verifica se é uma ação de seleção.
             if (partes[0].equals("selecao")) {
@@ -152,30 +159,18 @@ public class TelegramPollingService {
             }
 
             // 2. NOVO: Verifica se é ação pós-participação ("Nova aposta" / "Encerrar").
-            if (partes[0].equals("pos")) {
+            if (partes.length >= 2 && ("pos".equals(partes[0]) || "pos_participacao".equals(partes[0]))) {
 
-                if (partes.length != 2) {
-                    telegramApiClient.responderCallback(
-                            callbackId,
-                            "Ação inválida.",
-                            true
-                    );
+                if (partes.length != 2 && partes.length != 3) {
+                    telegramApiClient.responderCallback(callbackId, "Ação inválida.", true);
                     return;
                 }
 
-                Long chatId = callback.path("message")
-                        .path("chat").path("id").asLong();
-
-                Integer messageId = callback.path("message")
-                        .path("message_id").asInt();
-
+                Long chatId = callback.path("message").path("chat").path("id").asLong();
                 String acaoPos = partes[1];
 
                 switch (acaoPos) {
                     case "nova" -> {
-                        // Aqui você chama o método que inicia o fluxo de nova aposta / cobrança Pix
-                        // (por exemplo, o mesmo fluxo inicial que pede titular/gera Pix para a rodada aberta).
-                        // Se você tiver um método de iniciar aposta/pagamento, chame-o aqui.
                         telegramApiClient.responderCallback(
                                 callbackId,
                                 "Iniciando nova aposta...",
@@ -184,16 +179,14 @@ public class TelegramPollingService {
                         cadastroTelegramService.processar(usuarioId, chatId, "/start");
                     }
                     case "encerrar" -> {
-                        // Se você tiver um método no telegramApiClient para remover botões, chame aqui;
-                        // se não tiver, apenas envie a mensagem de encerramento e responda o callback.
-                        telegramApiClient.enviarMensagem(
-                                chatId,
-                                "Conversa encerrada por aqui! Quando quiser jogar de novo, basta enviar /start. Boa sorte! 🍀"
-                        );
                         telegramApiClient.responderCallback(
                                 callbackId,
                                 "Conversa encerrada.",
                                 false
+                        );
+                        telegramApiClient.enviarMensagem(
+                                chatId,
+                                "Conversa encerrada por aqui! Quando quiser jogar de novo, basta enviar /start. Boa sorte! 🍀"
                         );
                     }
                     default -> telegramApiClient.responderCallback(
@@ -226,7 +219,17 @@ public class TelegramPollingService {
             }
 
             String acao = partes[1];
-            UUID referencia = UUID.fromString(partes[2]);
+            UUID referencia;
+            try {
+                referencia = UUID.fromString(partes[2]);
+            } catch (IllegalArgumentException e) {
+                telegramApiClient.responderCallback(
+                        callbackId,
+                        "Referência de pagamento inválida.",
+                        true
+                );
+                return;
+            }
 
             switch (acao) {
 
@@ -452,14 +455,6 @@ public class TelegramPollingService {
                 );
             }
 
-        } catch (IllegalArgumentException e) {
-
-            telegramApiClient.responderCallback(
-                    callbackId,
-                    "Referência de pagamento inválida.",
-                    true
-            );
-
         } catch (Exception e) {
 
             log.error("Erro ao processar callback do Telegram", e);
@@ -597,7 +592,7 @@ public class TelegramPollingService {
                     Long rodadaId = selecao.getRodada().getId();
 
                     // Registra a participação, finaliza a seleção
-// e contabiliza o valor no pote.
+                    // e contabiliza o valor no pote.
                     confirmacaoParticipacaoService.confirmar(
                             jogadorId,
                             rodadaId,
@@ -629,6 +624,13 @@ public class TelegramPollingService {
                             chatId,
                             textoConfirmacao,
                             botoesPosParticipacao
+                    );
+
+                    // Responde o callback da confirmação para fechar o loading do botão
+                    telegramApiClient.responderCallback(
+                            callbackId,
+                            "Participação confirmada!",
+                            false
                     );
                 }
 
